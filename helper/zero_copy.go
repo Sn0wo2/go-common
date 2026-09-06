@@ -3,7 +3,7 @@ package helper
 import "unsafe"
 
 func BytesToString(v []byte) string {
-	return *(*string)(unsafe.Pointer(&v)) //nolint:gosec
+	return unsafe.String(unsafe.SliceData(v), len(v))
 }
 
 func StringToBytes(v string) []byte {
